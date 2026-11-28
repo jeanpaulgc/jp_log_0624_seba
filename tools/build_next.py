@@ -3,6 +3,7 @@ REPO='/home/claude/jp_log_0624_seba'
 SRC=f'{REPO}/app.bf0a90d6ac.js'
 s=open(SRC,encoding='utf-8').read()
 css=open(f'{REPO}/tools/duo.css',encoding='utf-8').read()
+css=css.replace('.lg[data-theme="light"]','.lg:is([data-theme="light"],[data-theme="navyl"])')+open(f'{REPO}/tools/refresh.css',encoding='utf-8').read()
 assert '`' not in css and '${' not in css
 
 def rep(old,new,count=1):
@@ -33,6 +34,8 @@ rep('.recap,.sheet,.overflow-x-auto")){A.current=null;return}','.recap,.sheet,.o
 rep('(0,o.jsx)(Cy,{tab:l,setTab:m,compact:h})','(0,o.jsx)(Cy,{tab:l,setTab:m,compact:h,pin:Lz.mode==="split"?Lz.pin:null})')
 rep('function Cy({tab:e,setTab:t,compact:a}){','function Cy({tab:e,setTab:t,compact:a,pin:pn}){')
 rep('className:`tab-btn ${e===l?"on":""}`','className:`tab-btn ${e===l?"on":""} ${pn===l?"pinned":""}`')
+# 3b. refresh patches (themes, glance strip, motion)
+exec(open(f'{REPO}/tools/refresh.py',encoding='utf-8').read())
 # 4. output: "live" writes the repo root; default writes the /next/ preview (reads ../data.json)
 LIVE=len(sys.argv)>1 and sys.argv[1]=='live'
 if not LIVE:
